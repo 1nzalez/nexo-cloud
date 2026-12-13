@@ -1,0 +1,12 @@
+NEXO CLOUD - LISTA DE DESPLIEGUE
+
+[ ] Crear servicio PostgreSQL administrado en la plataforma cloud elegida.
+[ ] Crear el servicio web desde este proyecto usando Dockerfile.
+[ ] Configurar DATABASE_URL.
+[ ] Generar y configurar SECRET_KEY (48 bytes aleatorios como mínimo).
+[ ] Generar APP_PASSWORD_HASH con Werkzeug.
+[ ] Configurar APP_USERNAME y APP_ENV=production.
+[ ] Comprobar /health y luego abrir la URL raíz.
+[ ] Activar copias de seguridad de PostgreSQL.
+
+No incluir contraseñas de Instagram, cookies ni tokens de sesión.
