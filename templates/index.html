@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18"><meta name="csrf-token" content="{{ csrf_token }}">
+  <title>NEXO · Tu espacio de conexiones</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body class="app-shell">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
+  <aside class="sidebar glass-panel">
+    <a class="brand" href="/"><span class="brand-mark">n</span><span>nexo<span class="brand-dot">.</span></span></a>
+    <div class="workspace-switch"><div class="workspace-avatar">N</div><div><strong>Mi espacio</strong><small>Personal workspace</small></div><span class="chevron">⌄</span></div>
+    <div class="side-label">ESPACIO DE TRABAJO</div>
+    <nav class="side-nav">
+      <a class="nav-item active" href="#overview"><span class="nav-icon">◫</span> Resumen <span class="nav-pip"></span></a>
+      <a class="nav-item" href="#contacts"><span class="nav-icon">◎</span> Contactos</a>
+    </nav>
+    <div class="side-label side-label-gap">GESTIÓN</div>
+    <button class="nav-item nav-button" id="openImport"><span class="nav-icon">↥</span> Importar lista</button>
+    <a class="nav-item" href="/api/export.csv"><span class="nav-icon">↧</span> Exportar datos</a>
+    <div class="sidebar-bottom">
+      <div class="privacy-card"><div class="privacy-icon">✳</div><strong>Tus datos, bajo control.</strong><p>Tu espacio privado está protegido con inicio de sesión.</p></div>
+      <form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout-button" type="submit">↗ Cerrar sesión</button></form>
+      <div class="side-version">NEXO <span>·</span> CLOUD WORKSPACE</div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Overview</strong></div>
+      <div class="top-actions"><span class="cloud-status"><i></i> Cloud sync active</span><div class="avatar-small">N</div></div>
+    </header>
+    <section class="welcome-row">
+      <div><p class="eyebrow" id="dateGreeting">TU ESPACIO ESTÁ LISTO</p><h1>Conecta con intención<span class="heading-period">.</span></h1><p class="welcome-sub">Organiza personas, conversaciones y oportunidades desde un solo lugar.</p></div>
+      <button class="button button-primary" id="openAdd"><span class="plus">＋</span> Añadir contacto</button>
+    </section>
+
+    <section class="metrics-grid" aria-label="Estadísticas">
+      <article class="metric-card glass-panel metric-main"><div class="metric-top"><span>Contactos en tu lista</span><span class="metric-symbol">◉</span></div><div class="metric-value" id="metricTotal">—</div><div class="metric-foot"><span class="metric-dot"></span> Perfiles organizados</div><div class="metric-watermark">N</div></article>
+      <article class="metric-card glass-panel"><div class="metric-top"><span>Por revisar</span><span class="metric-symbol">◷</span></div><div class="metric-value" id="metricNew">—</div><div class="metric-foot">Pendientes de revisar</div></article>
+      <article class="metric-card glass-panel"><div class="metric-top"><span>Sigues</span><span class="metric-symbol">↗</span></div><div class="metric-value" id="metricFollowed">—</div><div class="metric-foot">Marcados manualmente</div></article>
+      <article class="metric-card glass-panel"><div class="metric-top"><span>Recíprocos</span><span class="metric-symbol">⟲</span></div><div class="metric-value" id="metricReciprocal">—</div><div class="metric-foot">Te siguen de vuelta</div></article>
+    </section>
+
+    <section class="content-panel glass-panel" id="contacts">
+      <div class="section-heading"><div><p class="eyebrow">TU RED, EN ORDEN</p><h2>Contactos <span class="count-pill" id="contactCount">0</span></h2><p class="section-desc">Revisa cada perfil y actualiza el estado de tu conexión.</p></div><div class="table-actions"><button class="button button-quiet" id="importShortcut">↥ <span>Importar CSV</span></button><button class="button button-primary button-compact" id="addShortcut">＋ Añadir</button></div></div>
+      <div class="toolbar"><div class="searchbox"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar usuario o nota..." autocomplete="off"></div><div class="filter-wrap"><span>Mostrar</span><select id="statusFilter"><option value="all">Todos los estados</option><option value="new">Pendientes</option><option value="opened">Revisados</option><option value="followed">Ya los sigues</option><option value="reciprocated">Recíprocos</option><option value="skipped">Omitidos</option></select></div></div>
+      <div class="table-wrap"><table><thead><tr><th>PERFIL</th><th>ORIGEN</th><th>ESTADO</th><th>AGREGADO</th><th class="th-actions">ACCIÓN</th></tr></thead><tbody id="leadRows"><tr><td colspan="5" class="loading-cell"><span class="loader"></span> Cargando tu espacio...</td></tr></tbody></table><div class="empty-state hidden" id="emptyState"><div class="empty-icon">◎</div><h3>Aún no hay contactos</h3><p>Añade un perfil o importa una lista CSV para empezar a organizar tu red.</p><button class="button button-primary" id="emptyAdd">Añadir primer contacto</button></div></div>
+      <div class="table-footer"><span id="tableSummary">Mostrando 0 contactos</span><span>Los cambios se guardan en la nube</span></div>
+    </section>
+    <footer class="page-footer"><span>© 2026 NEXO</span><span>Hecho para conexiones reales, no automatismos.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="modal" id="addModal"><form method="dialog" class="modal-card glass-panel" id="addForm"><button class="modal-close" value="cancel" aria-label="Cerrar">×</button><p class="eyebrow">NUEVA CONEXIÓN</p><h2>Añadir contacto</h2><p class="modal-copy">Guarda el usuario para revisarlo desde tu lista.</p><label class="field-label">Usuario o enlace de Instagram<input id="usernameInput" placeholder="@nombredeusuario" maxlength="120" required></label><label class="field-label">¿De dónde viene?<select id="sourceInput"><option value="manual">Añadido manualmente</option><option value="own_reel">Comentario en mi Reel</option><option value="referral">Recomendación</option></select></label><label class="field-label">Nota <span class="optional">OPCIONAL</span><textarea id="notesInput" rows="3" maxlength="500" placeholder="Ej. Comentó en mi Reel sobre... "></textarea></label><div class="modal-actions"><button class="button button-quiet" value="cancel">Cancelar</button><button class="button button-primary" id="saveLead" value="default">Guardar contacto <span>↗</span></button></div></form></dialog>
+
+  <dialog class="modal" id="importModal"><form method="dialog" class="modal-card glass-panel" id="importForm"><button class="modal-close" value="cancel" aria-label="Cerrar">×</button><p class="eyebrow">IMPORTACIÓN</p><h2>Traer una lista</h2><p class="modal-copy">Carga un CSV con una columna llamada <code>username</code>, <code>usuario</code> o <code>instagram</code>. Se aceptan hasta 500 perfiles por importación.</p><label class="dropzone" for="csvFile"><span class="drop-icon">↥</span><strong>Selecciona tu archivo CSV</strong><small id="fileName">o arrástralo aquí · máximo 2 MB</small><input type="file" id="csvFile" accept=".csv,text/csv" hidden></label><div class="import-note">Importa únicamente datos que tengas derecho a utilizar. No se extraen perfiles automáticamente de Instagram.</div><div class="modal-actions"><button class="button button-quiet" value="cancel">Cancelar</button><button class="button button-primary" id="doImport" value="default" disabled>Importar lista <span>↗</span></button></div></form></dialog>
+</body></html>

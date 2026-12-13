@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b18"><title>Acceso · NEXO</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body class="login-shell">
+  <div class="grain"></div>
+  <main class="login-card glass-panel">
+    <div class="brand brand-large"><span class="brand-mark">n</span><span>nexo<span class="brand-dot">.</span></span></div>
+    <p class="eyebrow">ESPACIO PRIVADO</p>
+    <h1>Todo empieza<br>con una conexión.</h1>
+    <p class="muted login-copy">Entra a tu espacio para organizar tus contactos y colaboraciones.</p>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="login-form">
+      <label>Usuario<input name="username" autocomplete="username" required autofocus></label>
+      <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="button button-primary button-full" type="submit">Entrar <span>↗</span></button>
+    </form>
+    <div class="login-foot"><span class="status-dot"></span> Conexión privada</div>
+  </main>
+  <div class="login-orb orb-one"></div><div class="login-orb orb-two"></div>
+</body></html>
